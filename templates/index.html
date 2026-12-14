@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Danh sách Users - Docker Flask</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 40px 15px;
+        }
+        .container {
+            background: white;
+            max-width: 750px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px #0001;
+        }
+        h1 { color: #2563eb; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 14px;
+            text-align: left;
+        }
+        th { background: #2563eb; color: white; }
+        tr:nth-child(even) { background: #f8fafc; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Danh sách Users</h1>
+        <p>Ứng dụng Python Flask + SQLite + Docker</p>
+        <table>
+            <thead>
+                <tr><th>ID</th><th>Họ và tên</th></tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user["id"] }}</td>
+                    <td>{{ user["name"] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p>Tổng số người dùng: {{ users|length }}</p>
+    </div>
+</body>
+</html>
